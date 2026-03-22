@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">BilgiArenasi</string>
+    <string name="menu_home">Ana Sayfa</string>
+    <string name="menu_categories">Kategoriler</string>
+    <string name="menu_leaderboard">Sıralama</string>
+    <string name="menu_profile">Profil</string>
+</resources>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.bilgiarenasi.ui.home.HomeFragment"
+        android:label="Home">
+
+        <action
+            android:id="@+id/action_homeFragment_to_aiReviewFragment"
+            app:destination="@id/aiReviewFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/categoryFragment"
+        android:name="com.example.bilgiarenasi.ui.category.CategoryFragment"
+        android:label="Category">
+
+        <action
+            android:id="@+id/action_categoryFragment_to_quizFragment"
+            app:destination="@id/quizFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/leaderboardFragment"
+        android:name="com.example.bilgiarenasi.ui.leaderboard.LeaderboardFragment"
+        android:label="Leaderboard" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.bilgiarenasi.ui.profile.ProfileFragment"
+        android:label="Profile" />
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.bilgiarenasi.ui.quiz.QuizFragment"
+        android:label="Quiz">
+
+        <argument
+            android:name="categoryId"
+            app:argType="string" />
+
+        <argument
+            android:name="categoryTitle"
+            app:argType="string" />
+
+        <action
+            android:id="@+id/action_quizFragment_to_resultFragment"
+            app:destination="@id/resultFragment"
+            app:popUpTo="@id/categoryFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resultFragment"
+        android:name="com.example.bilgiarenasi.ui.result.ResultFragment"
+        android:label="Result">
+
+        <argument
+            android:name="categoryId"
+            app:argType="string" />
+
+        <argument
+            android:name="categoryTitle"
+            app:argType="string" />
+
+        <argument
+            android:name="score"
+            app:argType="integer" />
+
+        <argument
+            android:name="correctCount"
+            app:argType="integer" />
+
+        <argument
+            android:name="wrongCount"
+            app:argType="integer" />
+
+        <argument
+            android:name="totalQuestion"
+            app:argType="integer" />
+
+        <argument
+            android:name="successPercentage"
+            app:argType="integer" />
+
+        <action
+            android:id="@+id/action_resultFragment_to_leaderboardFragment"
+            app:destination="@id/leaderboardFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
+
+        <action
+            android:id="@+id/action_resultFragment_to_categoryFragment"
+            app:destination="@id/categoryFragment"
+            app:popUpTo="@id/homeFragment"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/adminQuestionsFragment"
+        android:name="com.example.bilgiarenasi.ui.admin.AdminQuestionsFragment"
+        android:label="Admin Questions" />
+
+    <fragment
+        android:id="@+id/aiReviewFragment"
+        android:name="com.example.bilgiarenasi.ui.home.AiReviewFragment"
+        android:label="AI Soru İnceleme" />
+
+</navigation>
