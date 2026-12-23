@@ -18,7 +18,12 @@ Kotlin, Android Views with ViewBinding, Navigation Component, Firebase (Authenti
 
 1. Create a Firebase project, register an Android app with the package name `com.example.bilgiarenasi` and enable Authentication and Firestore.
 2. Download `google-services.json` into the `app/` folder. It is not included in this repository.
-3. Provide your own Gemini API key through the `GEMINI_API_KEY` build config field in `app/build.gradle.kts`. Keep real keys out of version control.
+3. Add your own Gemini API key to `local.properties` in the project root. Git ignores this file:
+
+   ```properties
+   GEMINI_API_KEY=your_api_key
+   ```
+
 4. Open the project in Android Studio with JDK 17 and run the `app` configuration.
 
 ## Project structure
